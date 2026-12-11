@@ -8,7 +8,10 @@ async function connectDB() {
   }
 
   if (!cachedPromise) {
-    const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/fitsaathi_campus';
+    const uri =
+      process.env.MONGODB_URI ||
+      process.env.MONGO_URI ||
+      'mongodb://127.0.0.1:27017/fitsaathi_campus';
     mongoose.set('strictQuery', true);
     cachedPromise = mongoose
       .connect(uri, { serverSelectionTimeoutMS: 8000 })
